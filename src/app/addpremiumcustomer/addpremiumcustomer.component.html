@@ -1,0 +1,92 @@
+<h4>Premium Insurance Details</h4>
+
+<div class="row">
+    <div class="col-lg-6">
+        <form #frm="ngForm" (ngSubmit)="saveCustomer(frm)">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" class="form-control" [(ngModel)]="details.memberName" name="memberName" pattern="^[A-Za-z]+$" 
+                 #memberName="ngModel" required  />
+
+                @if (memberName.invalid && (memberName.dirty || memberName.touched)) {
+                    @if (memberName.hasError('required')) {
+                        <span class="text-danger">Member Name is Mandatory</span>
+                    }
+                    @if (memberName.hasError('pattern')) {
+                        <span class="text-danger">Member Name is Invalid</span>
+                    }
+                }
+            </div>
+            <div class="form-group">
+                <label>Date Of Birth:</label>
+                <input type="date" class="form-control" [(ngModel)]="details.dob" 
+                name="dob" required #dob="ngModel" />
+
+                @if (dob.invalid && (dob.dirty || dob.touched)) {
+                    @if (dob.hasError('required')) {
+                        <span class="text-danger">Date Of Birth is Mandatory</span>
+                    }
+                }
+            </div>
+            <div class="form-group">
+                <label>Age After Next Birthday:</label>
+                <input type="text" class="form-control" [(ngModel)]="details.ageAfterNextBirthday" name="ageAfterNextBirthday"  />
+            </div>
+            <div class="form-group">
+                <label>Occupation:</label>
+                <select name="usualOccupation" class="form-control" [(ngModel)]="details.usualOccupation" required #usualOccupation="ngModel">
+                    <option value="">--Please choose an option--</option>
+                    <option value="Cleaner">Cleaner</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Author">Author</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Mechanic">Mechanic</option>
+                    <option value="Florist">Florist</option>
+                    <option value="Other">Other</option>
+                </select>
+                @if (usualOccupation.invalid && (usualOccupation.dirty || usualOccupation.touched)) {
+                    @if (dob.hasError('required')) {
+                        <span class="text-danger">Date Of Birth is Mandatory</span>
+                    }
+                }
+            </div>
+            <div class="form-group">
+                <label>Sum Insured:</label>
+                <input type="text" class="form-control" [(ngModel)]="details.sumInsured" name="sumInsured" />
+            </div>
+            <br />
+            <input type="submit" class="btn btn-primary" value="Save" />
+
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <p>Added Premiums</p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>DOB</th>
+                    <th>Occupation</th>
+                    <th>Sum Insured</th>
+                    <th>Age</th>
+                    <th>Monthly Premium</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of premiumaddedList; track $index) {
+                    <tr>
+                        <td>{{$index+1}}</td>
+                        <td>{{item.memberName}}</td>
+                        <td>{{item.dob|date:'dd-MM-yyyy'}}</td>
+                        <td>{{item.usualOccupation}}</td>
+                        <td>{{item.sumInsured | currency:'INR'}}</td>
+                        <td>{{item.ageAfterNextBirthday}}</td>      
+                        <td>{{item.monthlyPremium | currency:'INR'}}</td>  
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
